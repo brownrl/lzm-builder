@@ -95,7 +95,7 @@ Use the grid page when you want small independent downloads. Use a custom PBF or
 
 ## Historical reference files
 
-The [`historical_references/`](historical_references/) directory contains two files supplied anonymously to the repository maintainer. Their claimed Lezyne origin has not been verified. They provide useful background on an earlier builder and the LZM format, but are not imported by the maintained package under `src/lzm_builder/`.
+The [`historical_references/`](historical_references/) directory contains two files supplied anonymously to the repository maintainer. Their claimed Lezyne origin has not been verified. The maintainer considers them credible and useful background: the builder developed here has produced correct LZM files. They are not imported by the maintained package under `src/lzm_builder/`.
 
 ## Included tools and tests
 
