@@ -93,6 +93,10 @@ lzm-builder --osm area.osm.pbf --bbox 50.45,5.90,50.60,6.20
 
 Use the grid page when you want small independent downloads. Use a custom PBF or a cached regional PBF when you want to avoid waiting through the per-cell requests.
 
+## Historical reference files
+
+The [`historical_references/`](historical_references/) directory contains two files supplied anonymously to the repository maintainer. Their claimed Lezyne origin has not been verified. They provide useful background on an earlier builder and the LZM format, but are not imported by the maintained package under `src/lzm_builder/`.
+
 ## Included tools and tests
 
 - `tools/osm-grid.html` — plan a region or GPX route and generate an Overpass download script.
