@@ -11,10 +11,10 @@ from typing import Dict, List, Tuple, TYPE_CHECKING
 import osmium
 
 if TYPE_CHECKING:
-    from models.data_classes import BoundingBox, Coordinate
+    from ..models.data_classes import BoundingBox, Coordinate
 
-from utils.constants import PolylineType, WAY_KEY_TO_TYPE
-from utils.geographic import bbox_overlap_fast, get_way_bounds_fast
+from ..utils.constants import PolylineType, WAY_KEY_TO_TYPE
+from ..utils.geographic import bbox_overlap_fast, get_way_bounds_fast
 from .progress_logger import ProgressLogger, PeriodicReporter
 
 
@@ -111,7 +111,7 @@ class _OSMHandler(osmium.SimpleHandler):
             
     def node(self, n):
         """Process a node from the OSM file."""
-        from models.data_classes import Coordinate
+        from ..models.data_classes import Coordinate
         
         self.result.stats['nodes_processed'] += 1
         
@@ -138,7 +138,7 @@ class _OSMHandler(osmium.SimpleHandler):
             
     def way(self, w):
         """Process a way from the OSM file."""
-        from models.data_classes import BoundingBox
+        from ..models.data_classes import BoundingBox
         
         self.result.stats['ways_processed'] += 1
         

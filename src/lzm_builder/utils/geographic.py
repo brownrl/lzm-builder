@@ -172,7 +172,7 @@ def filename_from_bbox(bbox: 'BoundingBox', prefix: str = "mf", suffix: str = ".
 
 def pluck_bbox_from_filename(filename: str) -> 'BoundingBox':
     """Extract bounding box from filename containing coordinates."""
-    from models.data_classes import BoundingBox
+    from ..models.data_classes import BoundingBox
     
     # Pattern to match: prefix_south_west_north_east.extension or prefix_south_west_north_east_suffix.extension
     pattern = r'[^_]+_(-?\d+\.?\d*)_(-?\d+\.?\d*)_(-?\d+\.?\d*)_(-?\d+\.?\d*)(?:_[^.]*)?\..*'

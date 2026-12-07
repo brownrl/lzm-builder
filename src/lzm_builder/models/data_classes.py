@@ -45,12 +45,12 @@ class GridTile:
 def _default_polys():
     """Default factory for polylines dict to avoid import issues."""
     # Import GROUP_ORDER here to avoid circular imports
-    from utils.constants import GROUP_ORDER
+    from ..utils.constants import GROUP_ORDER
     return {t: [] for t in GROUP_ORDER}
 
 
 def _default_counts():
     """Default factory for counts dict to avoid import issues."""
     # Import GROUP_ORDER here to avoid circular imports
-    from utils.constants import GROUP_ORDER
+    from ..utils.constants import GROUP_ORDER
     return {t: 0 for t in GROUP_ORDER}

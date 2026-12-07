@@ -11,7 +11,7 @@ echo "🧪 LZM Builder Test Suite"
 echo "========================="
 echo
 
-# Change to the lzm_builder directory (in case script is run from elsewhere)
+# Change to the project root (in case the script is run from elsewhere)
 cd "$(dirname "$0")"
 
 # Initialize counters

@@ -9,10 +9,10 @@ import struct
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from models.data_classes import BoundingBox
+    from ..models.data_classes import BoundingBox
 
-from utils.constants import GROUP_ORDER
-from utils.geographic import filename_from_bbox
+from ..utils.constants import GROUP_ORDER
+from ..utils.geographic import filename_from_bbox
 from .progress_logger import ProgressLogger, PeriodicReporter
 from .grid_builder import GridBuildingResult
 from .lzm_processing import compress_polylines

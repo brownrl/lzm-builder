@@ -8,10 +8,10 @@ import math
 from typing import List, TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from models.data_classes import BoundingBox, GridTile, Coordinate
+    from ..models.data_classes import BoundingBox, GridTile, Coordinate
 
-from utils.constants import GROUP_ORDER
-from utils.geographic import angle_degrees_difference
+from ..utils.constants import GROUP_ORDER
+from ..utils.geographic import angle_degrees_difference
 from .progress_logger import ProgressLogger, PeriodicReporter
 from .osm_parser import OSMParsingResult
 
@@ -60,7 +60,7 @@ class GridBuilder:
     
     def _create_grid_structure(self, bbox: 'BoundingBox') -> GridBuildingResult:
         """Create the basic grid structure."""
-        from models.data_classes import GridTile, BoundingBox
+        from ..models.data_classes import GridTile, BoundingBox
         
         south, west, north, east = bbox.south, bbox.west, bbox.north, bbox.east
         htiles = int(round((east - west) * 100.0))
@@ -87,7 +87,7 @@ class GridBuilder:
                                 bbox: 'BoundingBox', opt_level: int, epsilon: float):
         """Populate the grid with ways from OSM data."""
         # Import here to avoid circular imports
-        from services.lzm_processing import add_way_to_polylines
+        from .lzm_processing import add_way_to_polylines
         
         ways_reporter = PeriodicReporter(
             self._logger, 1000,

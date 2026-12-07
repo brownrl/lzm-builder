@@ -8,20 +8,21 @@ a proper service layer architecture.
 
 import argparse
 import os
+import tempfile
 import time
 from typing import Union
 
 # Import data models
-from models.data_classes import BoundingBox
+from .models.data_classes import BoundingBox
 
 # Import services
-from services.progress_logger import ProgressLogger
-from services.osm_parser import OSMParser
-from services.grid_builder import GridBuilder
-from services.lzm_writer import LZMWriter
+from .services.progress_logger import ProgressLogger
+from .services.osm_parser import OSMParser
+from .services.grid_builder import GridBuilder
+from .services.lzm_writer import LZMWriter
 
 # Import utilities
-from utils.geographic import pluck_bbox_from_filename, filename_from_bbox, extract_smaller_osm_from_larger_osm
+from .utils.geographic import pluck_bbox_from_filename, filename_from_bbox, extract_smaller_osm_from_larger_osm
 
 
 class LZMBuilder:
@@ -116,27 +117,25 @@ class LZMBuilder:
         """
         Convenience method that extracts a smaller PBF then calls the core build method
         """
-        extracted_pbf_file = filename_from_bbox(bbox, prefix="extracted", suffix=".osm.pbf", include_path=True)
+        extracted_name = filename_from_bbox(bbox, prefix="extracted", suffix=".osm.pbf")
+        with tempfile.TemporaryDirectory(prefix="lzm-builder-") as temp_dir:
+            extracted_pbf_file = os.path.join(temp_dir, extracted_name)
 
-        with self._logger.phase(f"Extracting smaller OSM/PBF to {extracted_pbf_file}"):
-            success = extract_smaller_osm_from_larger_osm(osm_path, extracted_pbf_file, bbox)
-            if not success:
-                raise RuntimeError("Failed to extract smaller PBF")
-            
-        # Call the core build method with no bbox filtering (extracted PBF is already filtered)
-        try:
-            outname = self._build_lzm_from_osm(extracted_pbf_file, bbox, keep_service, keep_sidewalks,
-                                             bbox_filtering=False, epsilon=epsilon,
-                                             opt_level=opt_level)
-        finally:
-            # Clean up temporary file
-            try:
-                os.remove(extracted_pbf_file)
-                self._logger.log(f"Removed temporary file {extracted_pbf_file}", "🧹")
-            except OSError as e:
-                self._logger.log(f"Warning: Failed to remove temporary file {extracted_pbf_file}: {e}", "⚠️")
-        
-        return outname
+            with self._logger.phase(f"Extracting smaller OSM/PBF to {extracted_pbf_file}"):
+                success = extract_smaller_osm_from_larger_osm(osm_path, extracted_pbf_file, bbox)
+                if not success:
+                    raise RuntimeError("Failed to extract smaller PBF")
+
+            # The extracted PBF is already filtered to the requested area.
+            return self._build_lzm_from_osm(
+                extracted_pbf_file,
+                bbox,
+                keep_service,
+                keep_sidewalks,
+                bbox_filtering=False,
+                epsilon=epsilon,
+                opt_level=opt_level,
+            )
 
     def _build_lzm_from_osm(self, osm_path: str, bbox: BoundingBox,
                           keep_service: bool, keep_sidewalks: bool, bbox_filtering: bool,
@@ -165,7 +164,7 @@ class LZMBuilder:
 
 
 # Backward compatibility - keep the old data classes available at module level
-from models.data_classes import Coordinate, BoundingBox, Polyline, GridTile
+from .models.data_classes import Coordinate, BoundingBox, Polyline, GridTile
 
 __all__ = ['LZMBuilder', 'Coordinate', 'BoundingBox', 'Polyline', 'GridTile']
 

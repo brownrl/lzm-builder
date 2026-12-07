@@ -17,7 +17,7 @@ import time
 from pathlib import Path
 
 # Add parent directory to path to import lzm_builder modules
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from lzm_builder import LZMBuilder, BoundingBox, Coordinate, Polyline, GridTile
 
@@ -42,9 +42,9 @@ def test_signal_du_botrange():
     print(f"Bounding box: {bbox.south:.6f}, {bbox.west:.6f} (SW) to {bbox.north:.6f}, {bbox.east:.6f} (NE)")
     
     # Input and output files
-    from utils.geographic import filename_from_bbox, script_dir
+    from lzm_builder.utils.geographic import filename_from_bbox
     import os
-    pbf_file = os.path.join(script_dir(), "belgium_sample.osm.pbf")
+    pbf_file = os.path.join(os.path.dirname(__file__), "data", "belgium_sample.osm.pbf")
     expected_lzm_file = filename_from_bbox(bbox)
     lzm_file_path = None  # Track the generated file for cleanup
     
